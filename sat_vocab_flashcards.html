@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>SAT Tier 2 Vocabulary Flashcards</title>
+  <style>
+    body { font-family: Arial, sans-serif; background: #f9fafb; margin: 0; padding: 20px; }
+    h1 { text-align: center; }
+    .flashcard { 
+      width: 340px; height: 220px; 
+      margin: 20px auto; 
+      background: white; 
+      border-radius: 12px; 
+      box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+      display: flex; 
+      align-items: center; 
+      justify-content: center; 
+      cursor: pointer; 
+      text-align: center; 
+      padding: 20px;
+      transition: transform 0.3s;
+    }
+    .flashcard:hover { transform: scale(1.05); }
+    .controls { text-align: center; margin-top: 20px; }
+    button { 
+      padding: 10px 20px; 
+      margin: 5px; 
+      border: none; 
+      border-radius: 8px; 
+      cursor: pointer; 
+      background: #2563eb; 
+      color: white; 
+      font-size: 14px;
+    }
+    button:hover { background: #1e40af; }
+  </style>
+</head>
+<body>
+  <h1>SAT Tier 2 Vocabulary Flashcards</h1>
+  <div id="card" class="flashcard"></div>
+  <div class="controls">
+    <button onclick="prevCard()">Previous</button>
+    <button onclick="flipCard()">Flip</button>
+    <button onclick="nextCard()">Next</button>
+  </div>
+
+  <script>
+    const flashcards = [
+      {word: 'Buttress', meaning: 'Support or strengthen', example: 'The evidence buttressed her claim.'},
+      {word: 'Undermine', meaning: 'Weaken or damage', example: 'The scandal undermined public trust.'},
+      {word: 'Bolster', meaning: 'Strengthen or support', example: 'The teacher’s praise bolstered his confidence.'},
+      {word: 'Refute', meaning: 'Prove false', example: 'The scientist refuted the outdated theory.'},
+      {word: 'Corroborate', meaning: 'Confirm with evidence', example: 'The witness corroborated the suspect’s alibi.'},
+      {word: 'Mitigate', meaning: 'Make less severe', example: 'Laws were passed to mitigate pollution.'},
+      {word: 'Exacerbate', meaning: 'Make worse', example: 'His rude comments exacerbated the problem.'},
+      {word: 'Ameliorate', meaning: 'Improve', example: 'The reforms ameliorated working conditions.'},
+      {word: 'Qualify', meaning: 'Limit or modify', example: 'She qualified her statement with caution.'},
+      {word: 'Underscore', meaning: 'Emphasize', example: 'The speech underscored the need for reform.'},
+      {word: 'Judicious', meaning: 'Showing good judgment', example: 'He made a judicious investment.'},
+      {word: 'Tentative', meaning: 'Uncertain or provisional', example: 'The plan is tentative and may change.'},
+      {word: 'Ambivalent', meaning: 'Mixed feelings', example: 'He felt ambivalent about leaving.'},
+      {word: 'Resolute', meaning: 'Determined', example: 'He remained resolute despite challenges.'},
+      {word: 'Engender', meaning: 'Cause or give rise to', example: 'The policy engendered debate.'},
+      {word: 'Hamper', meaning: 'Hinder or obstruct', example: 'Heavy rain hampered the rescue.'},
+      {word: 'Facilitate', meaning: 'Make easier', example: 'The app facilitates learning.'},
+      {word: 'Cursory', meaning: 'Quick, superficial', example: 'He made a cursory inspection.'},
+      {word: 'Meticulous', meaning: 'Very careful', example: 'She kept meticulous records.'},
+      {word: 'Conspicuous', meaning: 'Easily seen', example: 'The red dress was conspicuous.'},
+      {word: 'Pragmatic', meaning: 'Practical', example: 'She took a pragmatic approach.'},
+      {word: 'Zealous', meaning: 'Passionate, eager', example: 'The campaigner was zealous in her work.'},
+      {word: 'Cynical', meaning: 'Distrustful, skeptical', example: 'He was cynical about politics.'},
+      {word: 'Optimistic', meaning: 'Hopeful', example: 'She was optimistic about the future.'},
+      {word: 'Pessimistic', meaning: 'Expecting the worst', example: 'He was pessimistic about the results.'},
+      {word: 'Apprehensive', meaning: 'Anxious or fearful', example: 'He felt apprehensive about the exam.'},
+      {word: 'Abstract', meaning: 'Theoretical, not concrete', example: 'He explained the abstract concept.'},
+      {word: 'Speculate', meaning: 'Guess without full info', example: 'They speculated about the reasons.'},
+      {word: 'Lucid', meaning: 'Clear, easy to understand', example: 'Her explanation was lucid.'},
+      {word: 'Paradigm', meaning: 'Model or example', example: 'This theory created a new paradigm.'},
+      {word: 'Tenet', meaning: 'Principle or belief', example: 'Freedom is a core tenet of democracy.'},
+      {word: 'Altruistic', meaning: 'Selfless concern for others', example: 'Her altruistic actions helped many.'},
+      {word: 'Benevolent', meaning: 'Kind, charitable', example: 'The foundation was benevolent.'},
+      {word: 'Malevolent', meaning: 'Evil, harmful', example: 'The villain had malevolent intentions.'},
+      {word: 'Empirical', meaning: 'Based on observation', example: 'The theory lacks empirical evidence.'},
+      {word: 'Erratic', meaning: 'Unpredictable', example: 'Her behavior was erratic.'},
+      {word: 'Lucrative', meaning: 'Profitable', example: 'It was a lucrative business.'},
+      {word: 'Scrutiny', meaning: 'Close examination', example: 'The deal was under scrutiny.'},
+      {word: 'Substantive', meaning: 'Significant', example: 'They had a substantive discussion.'},
+      {word: 'Viable', meaning: 'Workable, capable', example: 'The plan is viable with support.'},
+      {word: 'Nostalgic', meaning: 'Longing for the past', example: 'She felt nostalgic about childhood.'},
+      {word: 'Oblivious', meaning: 'Unaware', example: 'He was oblivious to the noise.'},
+      {word: 'Lavish', meaning: 'Luxurious', example: 'The banquet was lavish.'},
+      {word: 'Morose', meaning: 'Sullen, gloomy', example: 'He was morose after the defeat.'},
+      {word: 'Myriad', meaning: 'Countless, many', example: 'They faced a myriad of problems.'},
+      {word: 'Melancholy', meaning: 'Sadness', example: 'She felt a deep melancholy.'},
+      {word: 'Audacious', meaning: 'Bold, daring', example: 'She made an audacious move.'},
+      {word: 'Complacent', meaning: 'Self-satisfied', example: 'The team grew complacent after winning.'}
+    ];
+
+    let current = 0;
+    let showingFront = true;
+
+    const card = document.getElementById('card');
+
+    function renderCard() {
+      showingFront = true;
+      card.innerHTML = `<b>${flashcards[current].word}</b>`;
+    }
+
+    function flipCard() {
+      if (showingFront) {
+        card.innerHTML = `<b>${flashcards[current].word}</b><br><i>${flashcards[current].example}</i><br><hr>${flashcards[current].meaning}`;
+      } else {
+        card.innerHTML = `<b>${flashcards[current].word}</b>`;
+      }
+      showingFront = !showingFront;
+    }
+
+    function nextCard() {
+      current = (current + 1) % flashcards.length;
+      renderCard();
+    }
+
+    function prevCard() {
+      current = (current - 1 + flashcards.length) % flashcards.length;
+      renderCard();
+    }
+
+    // Initialize
+    renderCard();
+  </script>
+</body>
+</html>
